@@ -1,0 +1,22 @@
+# Rust
+/target/
+**/*.rs.bk
+Cargo.lock
+
+# Build artifacts
+*.clap
+*.vst
+*.vst3
+*.aax
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Socket files (falls versehentlich committed)
+/tmp/cosmic_clap_*.sock
+
+# Logs
+*.log

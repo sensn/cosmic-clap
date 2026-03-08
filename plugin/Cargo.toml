@@ -1,0 +1,38 @@
+[package]
+name = "cosmic-clap-plugin"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+name = "cosmic_clap_plugin"
+
+[features]
+default = []
+standalone = ["nih_plug/standalone"]
+
+[dependencies]
+# Plugin-Framework
+nih_plug = { workspace = true }
+
+# IPC / Serialization
+serde = { workspace = true, features = ["derive"] }
+bincode = { workspace = true }
+cosmic-clap-common = { path = "../common" }
+# plugin/Cargo.toml
+
+crossbeam-channel = "0.5"
+
+# Utils
+uuid = { version = "1.0", features = ["v4"] }
+
+[[bin]]
+name = "cosmic-clap-standalone"
+path = "src/main.rs"
+required-features = ["standalone"]
+
+#[features]
+#standalone = ["nih_plug/standalone"] # Stelle sicher, dass nih_plug das Feature durchreicht
+

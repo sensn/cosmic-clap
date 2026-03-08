@@ -1,0 +1,21 @@
+Soll ich dir zeigen, wie du die GUI so anpasst, dass sie beim Schließen der libcosmic-App den gui_context im Plugin wieder freigibt?
+
+//
+
+Was passiert jetzt beim Ausführen?
+
+    Standalone: Alles läuft wie gewohnt über deinen meter_state-Hack.
+    DAW (CLAP/VST3): Sobald du das Plugin-Fenster öffnest, wird der ExternalEditorProxy aktiv, fängt den GuiContext ab und ermöglicht es der externen libcosmic-GUI, Automationen direkt in die DAW-Timeline zu schreiben.
+
+Soll ich dir zeigen, wie du die GUI-App jetzt so erweiterst, dass sie beim Starten automatisch die aktuellen Werte vom Plugin abfragt, damit Slider und Plugin-Zustand immer synchron sind?
+
+3. Mehr Parameter hinzufügen
+Willst du das Plugin erweitern? Der Weg ist nun geebnet:
+
+    MyParams: Neuen Parameter (z.B. cutoff) hinzufügen.
+    PluginCommand / PluginResponse: In der common-Crate die Enums erweitern.
+    process: Den neuen Wert aus der Queue abgreifen und im DSP nutzen.
+
+Soll ich dir zeigen, wie du in der lib.rs den RequestState-Befehl so vervollständigst, dass die GUI beim Öffnen sofort die exakten Reglerstellungen vom Plugin übernimmt?
+
+QT_QPA_PLATFORM=xcb qtractor
